@@ -139,10 +139,19 @@ Files: `Proffie Chassis KR.sc` / `.3mf` / `.step` / `.stl`. The B3F-1000 + print
 |---|---|---|---|
 | A: Core Duo | `SABER Core Duo` (parametric remix, below) | none | `SABER Assembly.sc` |
 | B: original Core | original S.A.B.E.R. Core STL (Thingiverse), so it matches every other S.A.B.E.R. hilt part | `KR Original Core Plugs` (KR Sleeve + Aux Blank) | `SABER Assembly Original Core.sc` |
+| C: Core Hybrid | `SABER Core Hybrid`: the original Core's look and upper (USB-C / button) opening, with the Core Duo's switch seat | none (Aux Blank optional) | `SABER Assembly Hybrid Core.sc` |
 
 **SABER Core Duo** (`SABER Core Duo.sc` / `.3mf` / `.step` / `.stl`): a parametric rebuild of the S.A.B.E.R. Core (option A). Same outside and bayonet as the original (87.38 mm long; 30.48 mm spigots; 35.56 mm body; 26.14 mm bore; 4 L-slots for the emitter lugs; M2.5 lock hole on the opposite side at 24.1 mm from the top), so the emitter, shroud and pommel fit unchanged. Differences: no pill recess and no upper (USB-C) opening, so the button side is a plain tube. One switch hole at 33 mm from the top: a **14.1 mm counterbore** down to 15.07 mm from the centreline (about 2.7 mm deep) that the switch's 13.8 mm flange sits in, then a **12.2 mm through-hole** for the threaded body. The switch head ends about 0.9 mm below the hilt surface, so it's inset and hard to press by accident. Parameters: `btn_z` (33), `cbore_d` (14.1), `seat_r` (15.07), `thru_d` (12.2). Print standing on the pommel end (print face set); the slots and hole need no supports. Checked against the emitter and shroud meshes: no overlap with the emitter lugs or shroud bore. The USB-C charge port stays where it was, at the pommel end of the chassis.
 
 Switch: KR Sabers 2-in-1 12 mm duo switch (lighted "PixelSwitch" version). From the maker's drawing: flange 13.80 mm, threaded body 11.90 mm, 7.98 mm overall; scaled from the drawing, about a 1.8 mm head and 6.2 mm body below the flange. The round PCB (about 10-10.5 mm, two tactile switches and two small RGB LEDs) sits at the bottom. Pads: C = common (to GND), S1 -> BT1 (power), S2 -> BT2 (aux). LED wiring to be confirmed when the switch arrives.
+
+**SABER Core Hybrid** (`SABER Core Hybrid.sc` / `.3mf` / `.step` / `.stl`, option C): the Core Duo with the original Core's outside details put back, so it matches the stock S.A.B.E.R. parts and any add-on made for the upper opening:
+- **Pill recess** as the original: floor 16.75 mm from the centreline (about 1 mm deep), about 14.7 mm wide at the floor and 16.8 mm at the surface, sloped side and end walls, Z 111.6-139.1 (lofted between two slot sections at y = 15 and 18, trimmed at the floor radius).
+- **Upper opening** as the original: 10.15 x 7.1 mm at its narrowest, 1.2 mm corners, centred 20.6 mm from the top, with 0.65 mm (outside) and 0.9 mm (inside) chamfers. Matches the original within about 0.3 mm at the inner edge; fits the USB-C port or a button add-on made for the stock Core, or the Aux Blank from option B.
+- **Lock-screw hole** 3.56 mm, as the original.
+- **Main switch hole** from the Core Duo: 14.1 mm counterbore down to the flange seat (15.07 mm from the centreline), 12.2 mm through-hole. No sleeve needed. The switch head sits 0.15 mm above the recess floor and about 0.9 mm below the hilt surface.
+- Parameters: `recess_r`, `aux_z`, `aux_w`, `aux_h`, `aux_r`, `lock_d`, plus the Core Duo's `btn_z`, `cbore_d`, `seat_r`, `thru_d`. Bayonet slots unchanged from the Core Duo.
+- Checked: shape matches the original Core mesh away from the switch hole; no overlap with the emitter lugs, chassis, switch, board or battery; the Aux Blank fits the upper opening.
 
 **KR Original Core Plugs** (`KR Original Core Plugs.sc` / `.3mf` / `.stl`, option B): the original Core's main opening (14.7 mm) is bigger than the switch flange (13.8 mm), and its upper opening was meant for a USB-C port, so two small prints adapt it:
 - **KR Sleeve:** 14.0 mm OD, 12.1 mm ID, from the chassis holder top (y = 11) up to the flange seat (15.07 mm from the centreline), 4.07 mm tall. It drops into the main opening from outside, centres the switch and carries the press force (flange -> sleeve -> holder). Prints standing on its bottom face (print face set).
@@ -152,7 +161,7 @@ Switch: KR Sabers 2-in-1 12 mm duo switch (lighted "PixelSwitch" version). From 
 
 How it mounts:
 - **Holder block** built into the chassis under the main opening (33 mm from the top), y = 6-11 mm, with an 11.4 mm bore. The switch's 11.9 mm thread cuts its own grip in the bore, about 2 mm of engagement (that 0.25 mm per side interference is deliberate).
-- The switch flange seats at 15.07 mm from the centreline in both options: on the Core Duo's counterbore (A) or on the KR Sleeve (B). The press force goes flange -> seat -> chassis holder (top at y = 11).
+- The switch flange seats at 15.07 mm from the centreline in every option: on the Core Duo's or Core Hybrid's counterbore (A, C) or on the KR Sleeve (B). The press force goes flange -> seat -> chassis holder (top at y = 11).
 - Switch head top sits at 16.9 mm from the centreline, below the hilt surface (17.78).
 - The 12 mm nut isn't needed: it can't sit high enough in the chassis to grip more than about 0.5 mm of thread.
 - Switch depth below the flange: about 8-9 mm, so the Proffie board stays where it is (holder bottom at y = 6, board top components at about y = 1.2).
@@ -165,7 +174,7 @@ Parameters (Proffie Chassis KR): `kr_z` (33), `holder_top` (11), `holder_bot` (6
 
 ## 12. Attribution
 
-S.A.B.E.R. Core Kit, Emitter Pack I, Basic Shroud and Basic Pommel © 2026 by Joshua Crum (Brisingr / Brisingr42), source ko-fi.com/brisingr42, licensed under CC BY 4.0 (the Thingiverse page's license field says CC BY-SA; check before sharing remixes). Credit S.A.B.E.R. if this chassis or any remixed emitter is shared. **SABER Core Duo** is a remix of the S.A.B.E.R. Core (rebuilt from its measured dimensions); if shared, credit Joshua Crum / S.A.B.E.R. as the original, link the source and license, and note that it was changed (single inset 12 mm switch hole, upper opening removed).
+S.A.B.E.R. Core Kit, Emitter Pack I, Basic Shroud and Basic Pommel © 2026 by Joshua Crum (Brisingr / Brisingr42), source ko-fi.com/brisingr42, licensed under CC BY 4.0 (the Thingiverse page's license field says CC BY-SA; check before sharing remixes). Credit S.A.B.E.R. if this chassis or any remixed emitter is shared. **SABER Core Duo** and **SABER Core Hybrid** are remixes of the S.A.B.E.R. Core (rebuilt from its measured dimensions); if shared, credit Joshua Crum / S.A.B.E.R. as the original, link the source and license, and note what changed (Duo: single inset 12 mm switch hole, recess and upper opening removed; Hybrid: main hole reshaped as a seat for the 12 mm switch).
 
 ## Sources
 
