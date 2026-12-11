@@ -1,0 +1,7 @@
+# Track only the SolidCraft sources and the docs.
+# Exports (.stl/.step/.3mf) can be regenerated; S.A.B.E.R. STLs and zips come from Thingiverse.
+*
+!.gitignore
+!.gitattributes
+!*.sc
+!*.md
