@@ -188,6 +188,31 @@ A 16 mm 2-in-1 switch (for example The Saber Armory "DuoSwitch", same kit layout
 - **Checked:** no overlap between the switch, actuators or chassis and the board (USB, microSD, components), battery, USB-C board or kill switch. The only contact is the intended thread engagement in the Core hole.
 - **Assembly order:** slide the chassis in and fit the M2.5 lock screw; feed the switch wires down through the Core hole and the holder bore; screw the switch into the Core until the body rests on the holder ledge and the flange on its seat. If the thread is too tight in the print, run an M16 x 1 tap through, or open `thru_d` to 15.6.
 
+### FDM print setup (option D16: Core Hybrid Single 16 + Chassis KR16)
+
+`SABER Print Layout Hybrid Single 16.sc` links both parts (they update when the part files change), places them in print orientation and holds custom supports as separate bodies. Exports: `Print - Chassis KR16 with supports.stl`, `Print - Core Hybrid Single 16 with supports.stl` (each part with its own supports, already in print position) and `Print - Hybrid Single 16 plate.3mf` (both parts and every support as separate objects).
+
+- **Chassis KR16:** standing on its pommel end (152 mm tall).
+- **Core Hybrid Single 16:** upside down, standing on its emitter end (upper spigot on the bed). This keeps the big ledge support only 10 mm tall.
+- **Support gaps:** 0.2 mm (one layer at 0.2 mm) between every support top and the part, and at least 0.3 mm sideways, so they snap off. Supports standing on the part itself (the two hole supports) also have a 0.2 mm gap underneath.
+
+| Support | Part | What it holds up | Shape | Remove |
+|---|---|---|---|---|
+| Speaker Pocket | Chassis | 22.4 mm speaker-pocket roof (z 8) | 3 rings (0.8 mm walls) + cross ribs, 7.8 mm tall | Pull out from the bottom |
+| USB-C Pocket | Chassis | USB-C board pocket roof (z 15) | hollow box with a rib, up through the port slot | Pull out through the port slot |
+| Holder Bore | Chassis | top of the 14.4 mm switch-holder bore | 10.4 mm wide block inside the bore | Push out along the bore |
+| Core Ledge | Core | 2.5 mm ledge where the body meets the upper spigot | ring r 16.0-17.2, 9.96 mm tall | Twist off |
+| Switch Hole | Core | top of the 15.4 mm hole and 18.7 mm counterbore | 10.4 mm wide block inside the hole | Push out from inside |
+
+Design changes for printing (the chassis also changed in the assemblies, rechecked: no overlap):
+- **Switch holder** now 19 mm long (`holder_len`), so the ledge under the 16 mm switch body goes all the way round.
+- **Holder gussets:** 45-degree triangles under the holder plate, so its underside builds without support. They're outside the bore and clear of the board.
+- **Cradle top chamfer:** the flat ledge at the top of the battery cradle (77 mm above the bed, under the board) now slopes at about 50 degrees, so it needs no support. It also leaves more room at the board's USB end.
+
+Left to bridging (no supports): the board-bay roof (18 mm bridge, 1 mm thick, any sag lands in empty space above the board end), the bayonet-slot roofs on the Core (short bridges), small holes (lock screw, lock insert) and 2 mm ledges at the sides of the cradle top.
+
+Slicer: turn the slicer's own supports off and print the support bodies as normal objects (2 walls, 10-15 % infill is plenty; the ring and box shapes are already thin-walled). Use a brim on the Core (the emitter-end ring is a small footprint for an 87 mm part) and on the chassis (152 mm tall). Bridging settings on (fan 100 %, slower bridge speed) for the board-bay roof. Suggested material: PETG or ASA, 0.2 mm layers, 3-4 walls on the Core around the switch hole for the self-tapping thread.
+
 **Battery (KR variant): tabbed 21700** (e.g. Molicel P42A, 4200 mAh, high-drain). Cradle 22.1 mm diameter, 77 mm long, from 25 to 102 mm above the chassis bottom; snap opening 21.3 mm (set `cradle_open` to your measured cell diameter minus about 0.3 mm for a gentle snap). The cradle wall inside the S.A.B.E.R. Core is about 1.9 mm. The groove under the battery and the floor passage are gone: the battery negative lead, and the speaker, USB-C and kill-switch wires, run **over the top of the cell** through the cradle's open top (about 2.2 mm of clearance under the Core's inside wall, more in the shroud section) and drop straight into the board bay. Use 20-22 AWG silicone for battery and blade power. Wire cavity below the cradle is now 17 mm (was 22). Run-time estimate vs the P28A 18650: about 1.5x (roughly 110 min continuous blade-on for a single colour at moderate brightness, vs about 70 min for the P28A; about 55 vs 35 min for bright mixed colours). Charging at 450 mA takes about 9-11 hours from empty.
 
 Parameters (Proffie Chassis KR): `kr_z` (33), `holder_top` (11), `holder_bot` (6), `kr_bore` (11.4), `kr_head_top` (16.9), `kr_head_h` (1.83). Re-measure when the switch arrives and update these.
