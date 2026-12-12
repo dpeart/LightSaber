@@ -207,9 +207,10 @@ A 16 mm 2-in-1 switch (for example The Saber Armory "DuoSwitch", same kit layout
 Design changes for printing (the chassis also changed in the assemblies, rechecked: no overlap):
 - **Switch holder** now 19 mm long (`holder_len`), so the ledge under the 16 mm switch body goes all the way round.
 - **Holder gussets:** 45-degree triangles under the holder plate, so its underside builds without support. They're outside the bore and clear of the board.
-- **Cradle top chamfer:** the flat ledge at the top of the battery cradle (77 mm above the bed, under the board) now slopes at about 50 degrees, so it needs no support. It also leaves more room at the board's USB end.
+- **Cradle top chamfers:** every ledge at the top of the battery cradle (77 mm above the bed, under the board) now slopes at about 50 degrees: the back edge (wedge, which also leaves more room at the board's USB end), the sides (cone) and the top corners of the cradle's open side. No support needed.
+- **Ledge chamfers by the switch holder:** the 2 mm ledges at the top of the old plate-ledge cut and under the ends of the holder plate are sloped at about 50 degrees too.
 
-Left to bridging (no supports): the board-bay roof (18 mm bridge, 1 mm thick, any sag lands in empty space above the board end), the bayonet-slot roofs on the Core (short bridges), small holes (lock screw, lock insert) and 2 mm ledges at the sides of the cradle top.
+Left to bridging (no supports): the board-bay roof (18 mm bridge, 1 mm thick, any sag lands in empty space above the board end), the bayonet-slot roofs on the Core (short bridges), small holes (lock screw, lock insert) and the small flat tip where the two holder gussets meet.
 
 Slicer: turn the slicer's own supports off and print the support bodies as normal objects (2 walls, 10-15 % infill is plenty; the ring and box shapes are already thin-walled). Use a brim on the Core (the emitter-end ring is a small footprint for an 87 mm part) and on the chassis (152 mm tall). Bridging settings on (fan 100 %, slower bridge speed) for the board-bay roof. Suggested material: PETG or ASA, 0.2 mm layers, 3-4 walls on the Core around the switch hole for the self-tapping thread.
 
