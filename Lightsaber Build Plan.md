@@ -2,6 +2,18 @@
 
 Status: planning complete, not yet modelled. Last updated 2026-12-10.
 
+## Folder layout
+
+| Folder | What's in it | In git |
+|---|---|---|
+| `CAD/` | All SolidCraft designs (`.sc`): parts, assemblies and the print layout. Keep them in one folder: assemblies link to the part files by name. | yes |
+| `Print/` | Ready-to-print files, already in print position with their custom supports (`Print - ...`). Use these in the slicer. | no (regenerate from the print layout) |
+| `Exports/` | Plain exports of single parts (`.stl`, `.step`, `.3mf`), in the model's own orientation, without supports. | no |
+| `Reference/` | Proffieboard KiCad files, KR switch drawing, section images. | no |
+| `SABER Originals/` | The S.A.B.E.R. files from Thingiverse (Core kit, emitter pack, pommel, original Core STL). | no |
+
+File names below refer to these folders (a `.sc` file is in `CAD/`, a `Print - ...` file in `Print/`, other exports in `Exports/`).
+
 ## 1. Goal
 
 Build a neopixel lightsaber around the AliExpress Proffie kit, using the S.A.B.E.R. modular hilt system (by Brisingr42) for the outside. The new part to design is a **printed electronics chassis**: a "1-inch core" that slides into the S.A.B.E.R. Core and shroud. Then any S.A.B.E.R. emitter, shroud or pommel fits without modification.

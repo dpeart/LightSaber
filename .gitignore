@@ -1,6 +1,7 @@
-# Track only the SolidCraft sources and the docs.
-# Exports (.stl/.step/.3mf) can be regenerated; S.A.B.E.R. STLs and zips come from Thingiverse.
+# Track only the SolidCraft sources (CAD/) and the docs.
+# Exports, print files and the S.A.B.E.R. originals can be regenerated or re-downloaded.
 *
+!*/
 !.gitignore
 !.gitattributes
 !*.sc
