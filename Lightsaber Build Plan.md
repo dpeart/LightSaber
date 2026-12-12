@@ -204,7 +204,7 @@ A 16 mm 2-in-1 switch (for example The Saber Armory "DuoSwitch", same kit layout
 
 ### FDM print setup (option D16: Core Hybrid Single 16 + Chassis KR16)
 
-`SABER Print Layout Hybrid Single 16.sc` links both parts (they update when the part files change), places them in print orientation and holds custom supports as separate bodies. Exports: `Print - Chassis KR16 with supports.stl`, `Print - Core Hybrid Single 16 with supports.stl` (each part with its own supports, already in print position) and `Print - Hybrid Single 16 plate.3mf` (both parts and every support as separate objects).
+`SABER Print Layout Hybrid Single 16.sc` links both parts (they update when the part files change), places them in print orientation and holds custom supports as separate bodies. Exports: `Print - Chassis KR16 with supports.stl`, `Print - Core Hybrid Single 16 with supports.stl` (each part with its own supports, already in print position) and `Print - Hybrid Single 16 plate.3mf` (two objects, chassis and Core, each with its supports as separate parts locked in position, so the slicer keeps them in place and per-part settings can be given to the supports).
 
 - **Chassis KR16:** standing on its pommel end (152 mm tall).
 - **Core Hybrid Single 16:** upside down, standing on its emitter end (upper spigot on the bed). This keeps the big ledge support only 10 mm tall.
