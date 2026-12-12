@@ -171,13 +171,30 @@ How it mounts:
 
 Assembly order: slide the chassis into the Core and fit the M2.5 lock screw (option B: plugs first, see above); feed the switch wires down through the Core hole (or sleeve) and the holder bore; screw the switch in (it twists the wires a few turns, so leave slack or use a 3-pin micro connector). A drop of thread-locker or CA on the thread is optional. To take it apart: unscrew the switch first, then remove the chassis.
 
+### 16 mm duo-switch option
+
+A 16 mm 2-in-1 switch (for example The Saber Armory "DuoSwitch", same kit layout as the KR: body, actuator, retention ring, PCB, shims) as an alternative to the 12 mm. No drawing yet, so the model is the 12 mm KR scaled 16/12 across (same 7.98 mm depth): flange 18.4 mm, threaded body 15.87 mm, head top 16.53 mm, PCB 14.0 mm. Re-measure when it arrives. The 12 mm files are unchanged and stay as options A-D.
+
+| Option | Core | Chassis | Assembly file |
+|---|---|---|---|
+| A16: Core Duo 16 | `SABER Core Duo 16` (plain tube, no recess) | `Proffie Chassis KR16` | `SABER Assembly Duo 16.sc` |
+| D16: Core Hybrid Single 16 | `SABER Core Hybrid Single 16` (round inset around the switch) | `Proffie Chassis KR16` | `SABER Assembly Hybrid Single 16.sc` |
+
+- **Switch position:** 31 mm from the top (Z 121), 2 mm nearer the emitter than the 12 mm, so the bigger flange and inset stay clear of the shroud joint. The flange spans Z 111.8-130.2: 2.7 mm clear of the shroud (ends at 109.07), 11.6 mm clear of the emitter (starts at 141.84).
+- **Cores:** `btn_z` 31, `cbore_d` 18.7 mm (flange seat still at 15.07 mm from the centreline), `thru_d` 15.4 mm. The 15.87 mm body threads into the Core wall itself (about 0.23 mm interference per side, 2-4.7 mm of engagement), because the bore is too narrow above y = 10.3 for the chassis to grip a 16 mm body.
+- **Core Hybrid Single 16 inset:** the original pill recess (which also covered the old USB-C opening) is replaced by a round inset around the switch only: 19.5 mm across at the floor (16.75 mm from the centreline, about 1 mm deep, parameter `inset_d`), 45-degree walls, about 21.6 mm across at the surface (Z 110.2-131.8). The pill-recess features are kept in the timeline, suppressed. The 3.56 mm lock hole and bayonet are unchanged.
+- **Chassis KR16:** `kr_z` 31, `holder_top` 8.9 mm (was 11), `kr_bore` 14.4 mm (was 11.4). The holder is now a backstop: the switch body's bottom edge rests on a 0.7 mm ledge around the bore, and the PCB and wires sit in the bore.
+- **Not offered for 16 mm:** option C (the flange would overlap the upper opening) and option B (the original Core's opening is too small). **Shrouds that cover the Core** need their switch window opened to about 23 mm round (the inset) centred 31 mm below the Core top, or about 20 mm for the Core Duo 16. The Basic Shroud ends below the switch and needs no change.
+- **Checked:** no overlap between the switch, actuators or chassis and the board (USB, microSD, components), battery, USB-C board or kill switch. The only contact is the intended thread engagement in the Core hole.
+- **Assembly order:** slide the chassis in and fit the M2.5 lock screw; feed the switch wires down through the Core hole and the holder bore; screw the switch into the Core until the body rests on the holder ledge and the flange on its seat. If the thread is too tight in the print, run an M16 x 1 tap through, or open `thru_d` to 15.6.
+
 **Battery (KR variant): tabbed 21700** (e.g. Molicel P42A, 4200 mAh, high-drain). Cradle 22.1 mm diameter, 77 mm long, from 25 to 102 mm above the chassis bottom; snap opening 21.3 mm (set `cradle_open` to your measured cell diameter minus about 0.3 mm for a gentle snap). The cradle wall inside the S.A.B.E.R. Core is about 1.9 mm. The groove under the battery and the floor passage are gone: the battery negative lead, and the speaker, USB-C and kill-switch wires, run **over the top of the cell** through the cradle's open top (about 2.2 mm of clearance under the Core's inside wall, more in the shroud section) and drop straight into the board bay. Use 20-22 AWG silicone for battery and blade power. Wire cavity below the cradle is now 17 mm (was 22). Run-time estimate vs the P28A 18650: about 1.5x (roughly 110 min continuous blade-on for a single colour at moderate brightness, vs about 70 min for the P28A; about 55 vs 35 min for bright mixed colours). Charging at 450 mA takes about 9-11 hours from empty.
 
 Parameters (Proffie Chassis KR): `kr_z` (33), `holder_top` (11), `holder_bot` (6), `kr_bore` (11.4), `kr_head_top` (16.9), `kr_head_h` (1.83). Re-measure when the switch arrives and update these.
 
 ## 12. Attribution
 
-S.A.B.E.R. Core Kit, Emitter Pack I, Basic Shroud and Basic Pommel © 2026 by Joshua Crum (Brisingr / Brisingr42), source ko-fi.com/brisingr42, licensed under CC BY 4.0 (the Thingiverse page's license field says CC BY-SA; check before sharing remixes). Credit S.A.B.E.R. if this chassis or any remixed emitter is shared. **SABER Core Duo**, **SABER Core Hybrid** and **SABER Core Hybrid Single** are remixes of the S.A.B.E.R. Core (rebuilt from its measured dimensions); if shared, credit Joshua Crum / S.A.B.E.R. as the original, link the source and license, and note what changed (Duo: single inset 12 mm switch hole, recess and upper opening removed; Hybrid: main hole reshaped as a seat for the 12 mm switch; Hybrid Single: also upper opening removed).
+S.A.B.E.R. Core Kit, Emitter Pack I, Basic Shroud and Basic Pommel © 2026 by Joshua Crum (Brisingr / Brisingr42), source ko-fi.com/brisingr42, licensed under CC BY 4.0 (the Thingiverse page's license field says CC BY-SA; check before sharing remixes). Credit S.A.B.E.R. if this chassis or any remixed emitter is shared. **SABER Core Duo**, **SABER Core Hybrid** and **SABER Core Hybrid Single** are remixes of the S.A.B.E.R. Core (rebuilt from its measured dimensions); if shared, credit Joshua Crum / S.A.B.E.R. as the original, link the source and license, and note what changed (Duo: single inset 12 mm switch hole, recess and upper opening removed; Hybrid: main hole reshaped as a seat for the 12 mm switch; Hybrid Single: also upper opening removed; the "16" versions: switch hole for a 16 mm switch moved 2 mm toward the emitter, and on the Hybrid Single 16 a round inset in place of the pill recess).
 
 ## Sources
 
