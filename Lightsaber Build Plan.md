@@ -229,6 +229,18 @@ Left to bridging (no supports): the bayonet-slot roofs on the Core (short bridge
 
 Slicer: turn the slicer's own supports off and print the support bodies as normal objects (2 walls, 10-15 % infill is plenty; the ring and box shapes are already thin-walled). Use a brim on the Core (the emitter-end ring is a small footprint for an 87 mm part) and on the chassis (152 mm tall). Suggested material: PETG or ASA, 0.2 mm layers, 3-4 walls on the Core so the switch thread is solid.
 
+### FDM print setup: emitter, shroud and pommel (S.A.B.E.R. Basic)
+
+Second plate, for the Basic emitter, shroud and pommel from the S.A.B.E.R. Core Kit (the ones in the assemblies). Files in `Print/`: `Print - Emitter Shroud Pommel plate.3mf` (three objects, each with its supports as locked parts), plus `Print - Emitter Basic.stl`, `Print - Shroud Basic with supports.stl` and `Print - Pommel Basic with supports.stl`. Preview: `Reference/Emitter Shroud Pommel plate preview.png`. The parts are Brisingr42's meshes unchanged; only the orientation and the support pieces are added (built in code, not in SolidCraft).
+
+| Part | Orientation | Supports |
+|---|---|---|
+| Emitter (81 mm) | blade end down | none. The only overhangs are the two 3.4 mm set-screw holes and the 1.4 mm bayonet lugs inside the socket |
+| Shroud (127 mm) | pommel end down | 4 thin arc walls (1.1 mm thick, r 15.7-16.8) under the roofs of the two twist-lock slots: the entry part of each slot stands on the bed, the locking part stands on the slot's lower lip. Pull them inward into the bore to remove |
+| Pommel (32 mm) | end cap down | a block under each of the two twist-lock tabs (r 14.3-16.3, about 20 degrees wide), standing on the pommel shoulder |
+
+Why the shroud and pommel get supports: the pommel's tabs fit the shroud's slots line-to-line (tab 6.35 mm tall in a 6.35 mm slot), so a drooped slot roof or tab underside would make the twist-lock bind. All supports leave 0.2 mm under the part they hold up and don't touch it anywhere else (checked). Settings as for the first plate; the README recommends 0.16-0.2 mm layers, 15-25 % infill and 3-4 walls.
+
 **Battery (KR variant): tabbed 21700** (e.g. Molicel P42A, 4200 mAh, high-drain). Cradle 22.1 mm diameter, 77 mm long, from 25 to 102 mm above the chassis bottom; snap opening 21.3 mm (set `cradle_open` to your measured cell diameter minus about 0.3 mm for a gentle snap). The cradle wall inside the S.A.B.E.R. Core is about 1.9 mm. The groove under the battery and the floor passage are gone: the battery negative lead, and the speaker, USB-C and kill-switch wires, run **over the top of the cell** through the cradle's open top (about 2.2 mm of clearance under the Core's inside wall, more in the shroud section) and drop straight into the board bay. Use 20-22 AWG silicone for battery and blade power. Wire cavity below the cradle is now 17 mm (was 22). Run-time estimate vs the P28A 18650: about 1.5x (roughly 110 min continuous blade-on for a single colour at moderate brightness, vs about 70 min for the P28A; about 55 vs 35 min for bright mixed colours). Charging at 450 mA takes about 9-11 hours from empty.
 
 Parameters (Proffie Chassis KR): `kr_z` (33), `holder_top` (11), `holder_bot` (6), `kr_bore` (11.4), `kr_head_top` (16.9), `kr_head_h` (1.83). Re-measure when the switch arrives and update these.
