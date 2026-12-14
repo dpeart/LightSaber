@@ -231,7 +231,7 @@ Slicer: turn the slicer's own supports off and print the support bodies as norma
 
 ### FDM print setup: emitter, shroud and pommel (S.A.B.E.R. Basic)
 
-Second plate, for the Basic emitter, shroud and pommel from the S.A.B.E.R. Core Kit (the ones in the assemblies). Files in `Print/`: `Print - Emitter Shroud Pommel plate.3mf` (three objects, each with its supports as locked parts), plus `Print - Emitter Basic.stl`, `Print - Shroud Basic with supports.stl` and `Print - Pommel Basic with supports.stl`. Preview: `Reference/Emitter Shroud Pommel plate preview.png`. The parts are Brisingr42's meshes unchanged; only the orientation and the support pieces are added (built in code, not in SolidCraft).
+Second plate, for the Basic emitter, shroud and pommel from the S.A.B.E.R. Core Kit (the ones in the assemblies). Files in `Print/`: `Print - Emitter Shroud Pommel plate.3mf` (three objects, each with its supports as locked parts), plus `Print - Emitter Basic.stl`, `Print - Shroud Basic with supports.stl` and `Print - Pommel Basic with supports.stl`. Preview: `Reference/Emitter Shroud Pommel plate preview.png`. The parts are Brisingr42's meshes unchanged; only the orientation and the support pieces are added. SolidCraft view: `SABER Print Layout Emitter Shroud Pommel.sc` (the three meshes in print position, plus the six supports as editable solid features: a ring cut to an angle range for each).
 
 | Part | Orientation | Supports |
 |---|---|---|
